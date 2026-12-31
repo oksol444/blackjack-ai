@@ -188,6 +188,8 @@ def main():
     for strategy in ["losowa", "jak krupier", "strategia podstawowa", "AI"]:
         ev, wins, draws = evaluate(strategy, EVAL_GAMES, net, device)
         print(f"{strategy:<22}{ev:>+9.4f}{wins:>10.1%}{draws:>9.1%}")
+    # odchylenie wyniku jednego rozdania to ok. 0,95 stawki
+    print(f"Błąd statystyczny wyniku: ok. ±{0.95 / EVAL_GAMES ** 0.5:.4f}. Mniejsze różnice mogą być przypadkowe.")
 
     print_strategy(net, device)
 
